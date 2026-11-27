@@ -1,0 +1,11 @@
+# Never upload local secrets or build caches when deploying with Vercel CLI
+.env
+.env.*
+!.env.example
+.next
+out
+build
+node_modules
+npm-debug.log*
+*.tsbuildinfo
+.git

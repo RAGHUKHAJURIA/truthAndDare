@@ -143,9 +143,35 @@ types/                    # Shared TypeScript interfaces & unions
 
 ## ☁️ Deploying on Vercel
 
-1. Push the repository to GitHub, GitLab, or Bitbucket.
-2. Import the project in [Vercel](https://vercel.com).
-3. Add Environment Variables in Vercel Project Settings:
-   - `GEMINI_API_KEY`
-   - `GEMINI_MODEL` (optional, defaults to `gemini-2.5-flash`)
-4. Deploy — Vercel automatically builds and serves the Next.js App Router pages and Node.js API route.
+This repository includes [vercel.json](./vercel.json), [.vercelignore](./.vercelignore), and a `/api/health` check endpoint so you can deploy cleanly to Vercel without exposing `.env`.
+
+### Option A: Deploy via GitHub + Vercel Dashboard
+1. Push this repository to GitHub/GitLab/Bitbucket (`.gitignore` already excludes `.env`, `node_modules`, and `.next`).
+2. Open [Vercel](https://vercel.com/new) and import your repository.
+3. Vercel automatically detects **Next.js** via `vercel.json`.
+4. Under **Environment Variables**, add:
+   - `GEMINI_API_KEY` = your Google Gemini API key
+   - `GEMINI_MODEL` = `gemini-2.5-flash` *(optional; defaults to `gemini-2.5-flash`)*
+5. Click **Deploy**.
+
+### Option B: Deploy via Vercel CLI
+1. Install or run the Vercel CLI from `c:\work\truthAndDare`:
+   ```bash
+   npx vercel
+   ```
+2. Add your production environment variables in Vercel:
+   ```bash
+   npx vercel env add GEMINI_API_KEY production
+   npx vercel env add GEMINI_MODEL production
+   ```
+3. Deploy to production:
+   ```bash
+   npx vercel --prod
+   ```
+
+### Verify Your Deployment
+After deploying, visit `https://<your-project>.vercel.app/api/health`. You should see:
+```json
+{ "ok": true, "aiConfigured": true, "model": "gemini-2.5-flash" }
+```
+If `aiConfigured` is `false`, double-check `GEMINI_API_KEY` in **Vercel Project Settings → Environment Variables** and redeploy.
